@@ -12,7 +12,19 @@ class PrintPaperType extends Model
 
     protected $fillable = [
         'name',
+        'gsm',
+        'paper_size',
+        'description',
+        'is_available',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'gsm' => 'integer',
+            'is_available' => 'boolean',
+        ];
+    }
 
     public function printJobs(): HasMany
     {

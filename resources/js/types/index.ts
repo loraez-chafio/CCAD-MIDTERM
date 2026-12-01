@@ -4,6 +4,11 @@ export interface Auth {
     user: User;
 }
 
+export interface FlashData {
+    success: string | null;
+    error: string | null;
+}
+
 export interface BreadcrumbItem {
     title: string;
     href: string;
@@ -25,6 +30,7 @@ export interface SharedData {
     name: string;
     quote: { message: string; author: string };
     auth: Auth;
+    flash: FlashData;
     [key: string]: unknown;
 }
 
@@ -36,5 +42,5 @@ export interface User {
     email_verified_at: string | null;
     created_at: string;
     updated_at: string;
-    [key: string]: unknown; // This allows for additional properties...
+    [key: string]: unknown;
 }

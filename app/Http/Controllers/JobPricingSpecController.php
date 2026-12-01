@@ -6,6 +6,7 @@ use App\Http\Requests\StoreJobPricingSpecRequest;
 use App\Http\Requests\UpdateJobPricingSpecRequest;
 use App\Models\JobPricingSpec;
 use App\Services\PrintingService;
+use Inertia\Inertia;
 
 class JobPricingSpecController extends Controller
 {
@@ -16,26 +17,28 @@ class JobPricingSpecController extends Controller
 
     public function index()
     {
-        $pricingSpecs = JobPricingSpec::with('printJobs')
+        $pricingSpecs = JobPricingSpec::withCount('printJobs')
             ->latest()
-            ->paginate(10);
+            ->paginate(10)
+            ->withQueryString();
 
-        return view(
-            'pricing-specs.index',
-            compact('pricingSpecs')
-        );
+        return Inertia::render('pricing-specs/index', [
+            'pricingSpecs' => $pricingSpecs,
+        ]);
     }
 
     public function create()
     {
-        return view('pricing-specs.create');
+        return Inertia::render('pricing-specs/create');
     }
 
     public function edit($id)
     {
         $spec = JobPricingSpec::findOrFail($id);
 
-        return view('pricing-specs.edit', compact('spec'));
+        return Inertia::render('pricing-specs/edit', [
+            'spec' => $spec,
+        ]);
     }
 
     public function store(StoreJobPricingSpecRequest $request)
@@ -46,10 +49,7 @@ class JobPricingSpecController extends Controller
 
         return redirect()
             ->route('pricing-specs.index')
-            ->with(
-                'success',
-                'Pricing specification created successfully.'
-            );
+            ->with('success', 'Pricing specification created successfully.');
     }
 
     public function update(UpdateJobPricingSpecRequest $request, $id)
@@ -61,9 +61,26 @@ class JobPricingSpecController extends Controller
 
         return redirect()
             ->route('pricing-specs.index')
-            ->with(
-                'success',
-                'Pricing specification updated successfully.'
-            );
+            ->with('success', 'Pricing specification updated successfully.');
+    }
+
+    public function destroy($id)
+    {
+        $spec = JobPricingSpec::findOrFail($id);
+
+        if ($spec->printJobs()->exists()) {
+            return redirect()
+                ->route('pricing-specs.index')
+                ->with(
+                    'error',
+                    'This pricing specification cannot be deleted because it is being used by existing printing jobs.'
+                );
+        }
+
+        $spec->delete();
+
+        return redirect()
+            ->route('pricing-specs.index')
+            ->with('success', 'Pricing specification deleted successfully.');
     }
 }

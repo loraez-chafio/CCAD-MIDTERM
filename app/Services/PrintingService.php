@@ -7,6 +7,7 @@ use App\Models\JobPricingSpec;
 use App\Models\PrintJob;
 use App\Models\PrintJobDelivery;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use InvalidArgumentException;
 
 class PrintingService
@@ -93,30 +94,38 @@ class PrintingService
     public function createPrintJob(array $data): PrintJob
     {
         return DB::transaction(function () use ($data) {
-            $clientName = $this->clean($data['client_name']);
-            $companyName = $this->clean(
-                $data['company_name'] ?? null
-            );
+            $client = Client::findOrFail($data['client_id']);
 
-            if ($clientName === null) {
-                throw new InvalidArgumentException(
-                    'The client name cannot be empty.'
-                );
-            }
-
-            $client = Client::firstOrCreate([
-                'client_name' => $clientName,
-                'company_name' => $companyName,
-            ]);
-
-            $job = PrintJob::create([
-                'job_number' => trim($data['job_number']),
+            $job = new PrintJob([
                 'client_id' => $client->id,
                 'print_paper_type_id' => $data['print_paper_type_id'],
                 'job_pricing_spec_id' => $data['job_pricing_spec_id'],
                 'quantity_copies' => $data['quantity_copies'],
                 'page_count' => $data['page_count'],
             ]);
+
+            $job->job_number = 'TEMP-' . Str::uuid();
+            $job->save();
+
+            $number = (int) $job->id;
+
+            do {
+                $jobNumber = 'JOB-' . str_pad(
+                    (string) $number,
+                    5,
+                    '0',
+                    STR_PAD_LEFT
+                );
+
+                $number++;
+            } while (
+                PrintJob::where('job_number', $jobNumber)
+                    ->where('id', '!=', $job->id)
+                    ->exists()
+            );
+
+            $job->job_number = $jobNumber;
+            $job->save();
 
             PrintJobDelivery::create([
                 'print_job_id' => $job->id,
@@ -137,26 +146,22 @@ class PrintingService
         int $id
     ): PrintJob {
         return DB::transaction(function () use ($data, $id) {
-            $job = PrintJob::findOrFail($id);
+            $job = PrintJob::with('delivery')
+                ->lockForUpdate()
+                ->findOrFail($id);
 
-            $clientName = $this->clean($data['client_name']);
-            $companyName = $this->clean(
-                $data['company_name'] ?? null
-            );
-
-            if ($clientName === null) {
+            if (
+                strtolower(trim((string) $job->delivery?->delivery_status))
+                === 'delivered'
+            ) {
                 throw new InvalidArgumentException(
-                    'The client name cannot be empty.'
+                    'This print job has already been delivered and can no longer be edited.'
                 );
             }
 
-            $client = Client::firstOrCreate([
-                'client_name' => $clientName,
-                'company_name' => $companyName,
-            ]);
+            $client = Client::findOrFail($data['client_id']);
 
             $job->update([
-                'job_number' => trim($data['job_number']),
                 'client_id' => $client->id,
                 'print_paper_type_id' => $data['print_paper_type_id'],
                 'job_pricing_spec_id' => $data['job_pricing_spec_id'],

@@ -9,7 +9,6 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class PrintJob extends Model
 {
     protected $fillable = [
-        'job_number',
         'client_id',
         'print_paper_type_id',
         'job_pricing_spec_id',
