@@ -91,8 +91,8 @@ class ProfileUpdateTest extends TestCase
             ]);
 
         $response
-            ->assertSessionHasErrors('password')
-            ->assertRedirect('/settings/profile');
+        ->assertSessionHasErrorsIn('userDeletion', 'password')
+        ->assertRedirect('/settings/profile');
 
         $this->assertNotNull($user->fresh());
     }
