@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 @import 'tailwindcss';
@@ -8,11 +9,29 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* =========================================
+   ABOVE FONT — BRANDING AND HEADINGS
+========================================= */
+
+@font-face {
+    font-family: 'Above';
+    src: url('/fonts/Above.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* =========================================
+   THEME CONFIGURATION
+========================================= */
+
 @theme {
     --font-sans:
         'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
+
+    --font-brand: 'Above', serif;
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
@@ -97,6 +116,24 @@
     textarea,
     select {
         font: inherit;
+    }
+}
+
+/* =========================================
+   BRANDING AND DISPLAY TYPOGRAPHY
+========================================= */
+
+@layer utilities {
+    .font-brand {
+        font-family: 'Above', serif;
+        font-weight: normal;
+        letter-spacing: 0.03em;
+    }
+
+    .brand-heading {
+        font-family: 'Above', serif;
+        font-weight: normal;
+        letter-spacing: 0.03em;
     }
 }
 
