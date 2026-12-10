@@ -1,4 +1,3 @@
-
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
 import { Head, Link } from '@inertiajs/react';
@@ -10,8 +9,6 @@ import {
     PhilippinePeso,
     ArrowRight,
     FileText,
-    TrendingUp,
-    Sparkles,
     Plus,
     Users,
     Calculator,
@@ -48,8 +45,7 @@ export default function Dashboard({ stats }: DashboardProps) {
             description: 'All registered printing orders',
             icon: Printer,
             href: '/print-jobs',
-            iconStyle:
-                'bg-blue-100 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400',
+            iconStyle: 'bg-slate-100 text-slate-700 dark:bg-slate-500/10 dark:text-slate-300',
         },
         {
             title: 'Pending Jobs',
@@ -57,8 +53,7 @@ export default function Dashboard({ stats }: DashboardProps) {
             description: 'Waiting to be processed',
             icon: Clock,
             href: '/print-jobs?status=Pending',
-            iconStyle:
-                'bg-amber-100 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400',
+            iconStyle: 'bg-amber-100 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400',
         },
         {
             title: 'In Progress',
@@ -66,8 +61,7 @@ export default function Dashboard({ stats }: DashboardProps) {
             description: 'Currently being processed',
             icon: LoaderCircle,
             href: '/print-jobs?status=In%20Progress',
-            iconStyle:
-                'bg-violet-100 text-violet-700 dark:bg-violet-500/10 dark:text-violet-400',
+            iconStyle: 'bg-blue-100 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400',
         },
         {
             title: 'Delivered',
@@ -75,8 +69,7 @@ export default function Dashboard({ stats }: DashboardProps) {
             description: 'Successfully completed',
             icon: CheckCircle,
             href: '/print-jobs?status=Delivered',
-            iconStyle:
-                'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400',
+            iconStyle: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400',
         },
     ];
 
@@ -88,7 +81,7 @@ export default function Dashboard({ stats }: DashboardProps) {
         },
         {
             title: 'Add Client',
-            href: '/clients/create',
+            href: '/clients',
             icon: Users,
         },
         {
@@ -110,34 +103,26 @@ export default function Dashboard({ stats }: DashboardProps) {
             <div className="flex flex-1 flex-col gap-6 p-4 md:gap-8 md:p-6">
 
                 {/* Welcome Header */}
-                <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-950 via-blue-950 to-blue-800 p-6 text-white shadow-lg md:p-8">
-                    <div className="relative z-10 flex flex-col gap-6">
-                        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-                            <div className="max-w-xl">
-                                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-blue-100">
-                                    <Sparkles className="size-3.5" />
-                                    PRINTING PRESS MANAGEMENT SYSTEM
-                                </div>
+                <div className="rounded-xl border border-slate-800 bg-slate-950 p-6 text-white shadow-sm md:p-8">
+                    <div className="flex flex-col gap-6">
+                        <div>
+                            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D6AD60]">
+                                Printing Press Management System
+                            </p>
 
-                                <h1 className="text-2xl font-bold tracking-tight md:text-3xl">
-                                    Printing Press Dashboard
-                                </h1>
+                            <h1 className="mt-3 text-2xl font-bold tracking-tight md:text-3xl">
+                                Printing Press Dashboard
+                            </h1>
 
-                                <p className="mt-2 text-sm leading-relaxed text-blue-100/80 md:text-base">
-                                    Manage your printing orders, monitor job
-                                    progress, and keep track of your billing
-                                    activities in one place.
-                                </p>
-                            </div>
-
-                            <div className="hidden items-center justify-center rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-sm sm:flex">
-                                <Printer className="size-14 text-white" strokeWidth={1.4} />
-                            </div>
+                            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-300">
+                                Manage your printing orders, monitor job progress,
+                                and keep track of your billing activities in one place.
+                            </p>
                         </div>
 
                         {/* Quick Actions */}
                         <div className="border-t border-white/15 pt-5">
-                            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-blue-100/80">
+                            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-300">
                                 Quick Actions
                             </p>
 
@@ -149,9 +134,9 @@ export default function Dashboard({ stats }: DashboardProps) {
                                         <Link
                                             key={action.title}
                                             href={action.href}
-                                            className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/10 px-4 py-3 text-sm font-semibold text-white shadow-sm backdrop-blur-sm transition-all hover:border-[#D6AD60] hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6AD60]"
+                                            className="group inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition-colors hover:border-[#D6AD60] hover:bg-white/10"
                                         >
-                                            <Plus className="size-4 text-[#E6C27A]" />
+                                            <Plus className="size-4 text-[#D6AD60]" />
                                             <Icon className="size-4" />
                                             <span>{action.title}</span>
                                             <ArrowRight className="ml-auto size-3.5 opacity-60 transition-transform group-hover:translate-x-1" />
@@ -161,10 +146,6 @@ export default function Dashboard({ stats }: DashboardProps) {
                             </div>
                         </div>
                     </div>
-
-                    <div className="pointer-events-none absolute -right-12 -top-24 size-72 rounded-full border border-white/10" />
-                    <div className="pointer-events-none absolute -right-2 -top-14 size-52 rounded-full border border-white/10" />
-                    <div className="pointer-events-none absolute -bottom-32 right-40 size-64 rounded-full bg-blue-400/10 blur-3xl" />
                 </div>
 
                 {/* Statistics */}
@@ -200,7 +181,7 @@ export default function Dashboard({ stats }: DashboardProps) {
                                             </h3>
                                         </div>
 
-                                        <div className={`rounded-xl p-3 ${card.iconStyle}`}>
+                                        <div className={`rounded-lg p-3 ${card.iconStyle}`}>
                                             <Icon className="size-5" />
                                         </div>
                                     </div>
@@ -221,11 +202,11 @@ export default function Dashboard({ stats }: DashboardProps) {
 
                 {/* Billing Overview */}
                 <section className="grid gap-4 lg:grid-cols-3">
-                    <div className="relative overflow-hidden rounded-xl border bg-card p-5 shadow-sm lg:col-span-2 md:p-6">
-                        <div className="relative z-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+                    <div className="rounded-xl border bg-card p-5 shadow-sm lg:col-span-2 md:p-6">
+                        <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
                             <div>
                                 <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
-                                    <div className="rounded-lg bg-blue-100 p-2 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400">
+                                    <div className="rounded-lg bg-slate-100 p-2 text-slate-700 dark:bg-slate-500/10 dark:text-slate-300">
                                         <PhilippinePeso className="size-5" />
                                     </div>
 
@@ -240,13 +221,7 @@ export default function Dashboard({ stats }: DashboardProps) {
                                     Combined calculated cost of all printing jobs.
                                 </p>
                             </div>
-
-                            <div className="hidden rounded-2xl bg-blue-50 p-5 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400 sm:block">
-                                <TrendingUp className="size-9" />
-                            </div>
                         </div>
-
-                        <div className="pointer-events-none absolute -bottom-16 -right-12 size-48 rounded-full bg-blue-500/5 blur-2xl" />
                     </div>
 
                     {/* Order Summary */}

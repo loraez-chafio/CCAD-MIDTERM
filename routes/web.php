@@ -8,10 +8,12 @@ use App\Models\PrintJob;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
+// Redirect homepage to Login
 Route::get('/', function () {
-    return Inertia::render('welcome');
+    return redirect()->route('login');
 })->name('home');
 
+// Dashboard
 Route::get('/dashboard', function () {
     $jobs = PrintJob::with([
         'client',
@@ -58,6 +60,8 @@ Route::get('/dashboard', function () {
         'latestJobs' => $latestJobs,
     ]);
 })->middleware(['auth', 'verified'])->name('dashboard');
+
+// Protected System Routes
 Route::middleware(['auth'])->group(function () {
 
     // Printing Jobs
@@ -76,41 +80,45 @@ Route::middleware(['auth'])->group(function () {
     Route::put('/print-jobs/{id}', [PrintJobController::class, 'update'])
         ->name('print-jobs.update');
 
-        // Paper Type Management routes
+    Route::delete('/print-jobs/{id}', [PrintJobController::class, 'destroy'])
+        ->name('print-jobs.destroy');
+
+
+    // Paper Type Management
     Route::get('/paper-types', [PrintPaperTypeController::class, 'index'])
-    ->name('paper-types.index');
+        ->name('paper-types.index');
 
     Route::get('/paper-types/create', [PrintPaperTypeController::class, 'create'])
-    ->name('paper-types.create');
+        ->name('paper-types.create');
 
     Route::post('/paper-types', [PrintPaperTypeController::class, 'store'])
-    ->name('paper-types.store');
+        ->name('paper-types.store');
 
     Route::get('/paper-types/{paperType}/edit', [PrintPaperTypeController::class, 'edit'])
-    ->name('paper-types.edit');
+        ->name('paper-types.edit');
 
     Route::put('/paper-types/{paperType}', [PrintPaperTypeController::class, 'update'])
-    ->name('paper-types.update');
+        ->name('paper-types.update');
 
     Route::delete('/paper-types/{paperType}', [PrintPaperTypeController::class, 'destroy'])
-    ->name('paper-types.destroy');
+        ->name('paper-types.destroy');
 
-        // Client Management
+
+    // Client Management
     Route::get('/clients', [ClientController::class, 'index'])
-    ->name('clients.index');
+        ->name('clients.index');
 
     Route::post('/clients', [ClientController::class, 'store'])
-    ->name('clients.store');
+        ->name('clients.store');
 
     Route::get('/clients/{id}/edit', [ClientController::class, 'edit'])
-    ->name('clients.edit');
+        ->name('clients.edit');
 
     Route::put('/clients/{id}', [ClientController::class, 'update'])
-    ->name('clients.update');
+        ->name('clients.update');
 
-    
     Route::delete('/clients/{id}', [ClientController::class, 'destroy'])
-    ->name('clients.destroy');
+        ->name('clients.destroy');
 
 
     // Pricing Specifications
@@ -129,12 +137,8 @@ Route::middleware(['auth'])->group(function () {
     Route::put('/pricing-specs/{id}', [JobPricingSpecController::class, 'update'])
         ->name('pricing-specs.update');
 
-        Route::delete('/print-jobs/{id}', [PrintJobController::class, 'destroy'])
-    ->name('print-jobs.destroy');
-
-        Route::delete('/pricing-specs/{id}', [JobPricingSpecController::class, 'destroy'])
-    ->name('pricing-specs.destroy');
-
+    Route::delete('/pricing-specs/{id}', [JobPricingSpecController::class, 'destroy'])
+        ->name('pricing-specs.destroy');
 });
 
 require __DIR__.'/settings.php';
