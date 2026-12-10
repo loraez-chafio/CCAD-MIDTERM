@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use LogicException;
 
 class PrintJob extends Model
 {
@@ -15,6 +16,14 @@ class PrintJob extends Model
         'quantity_copies',
         'page_count',
     ];
+
+    protected static function booted(): void
+    {
+        // Transactions must be kept for record purposes, so deleting is refused.
+        static::deleting(function (PrintJob $job) {
+            throw new LogicException('Print jobs are transactions and cannot be deleted.');
+        });
+    }
 
     protected function casts(): array
     {

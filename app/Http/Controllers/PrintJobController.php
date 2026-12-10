@@ -135,15 +135,4 @@ class PrintJobController extends Controller
             ->route('print-jobs.index')
             ->with('success', 'Printing job updated successfully.');
     }
-
-    public function destroy($id): RedirectResponse
-    {
-        $job = PrintJob::findOrFail($id);
-
-        $job->delete();
-
-        return redirect()
-            ->route('print-jobs.index')
-            ->with('success', 'Printing job deleted successfully.');
-    }
 }

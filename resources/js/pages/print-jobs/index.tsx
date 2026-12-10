@@ -1,11 +1,10 @@
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import {
     Printer,
     Plus,
     Pencil,
-    Trash2,
     Lock,
 } from 'lucide-react';
 
@@ -90,16 +89,6 @@ const statusStyle = (status: string) => {
 };
 
 export default function Index({ jobs }: PrintJobsProps) {
-    const deleteJob = (id: number, jobNumber: string) => {
-        if (
-            window.confirm(
-                `Are you sure you want to delete job ${jobNumber}?`,
-            )
-        ) {
-            router.delete(route('print-jobs.destroy', id));
-        }
-    };
-
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Print Jobs" />
@@ -248,20 +237,6 @@ export default function Index({ jobs }: PrintJobsProps) {
                                                                 <Pencil className="size-4" />
                                                             </Link>
                                                         )}
-
-                                                        <button
-                                                            type="button"
-                                                            onClick={() =>
-                                                                deleteJob(
-                                                                    job.id,
-                                                                    job.job_number,
-                                                                )
-                                                            }
-                                                            className="rounded-md border border-red-200 p-2 text-red-600 hover:bg-red-50 dark:border-red-900 dark:hover:bg-red-950"
-                                                            title="Delete job"
-                                                        >
-                                                            <Trash2 className="size-4" />
-                                                        </button>
                                                     </div>
                                                 </td>
                                             </tr>

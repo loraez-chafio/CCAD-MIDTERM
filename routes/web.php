@@ -65,7 +65,7 @@ Route::get('/dashboard', function () {
 // Protected System Routes
 Route::middleware(['auth'])->group(function () {
 
-    // Printing Jobs
+    // Printing Jobs (transactions cannot be deleted)
     Route::get('/print-jobs', [PrintJobController::class, 'index'])
         ->name('print-jobs.index');
 
@@ -80,9 +80,6 @@ Route::middleware(['auth'])->group(function () {
 
     Route::put('/print-jobs/{id}', [PrintJobController::class, 'update'])
         ->name('print-jobs.update');
-
-    Route::delete('/print-jobs/{id}', [PrintJobController::class, 'destroy'])
-        ->name('print-jobs.destroy');
 
 
     // Paper Type Management
