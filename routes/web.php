@@ -8,9 +8,10 @@ use App\Models\PrintJob;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-// Redirect homepage to Login
+
+// Printing System Welcome Page
 Route::get('/', function () {
-    return redirect()->route('login');
+    return Inertia::render('welcome');
 })->name('home');
 
 // Dashboard

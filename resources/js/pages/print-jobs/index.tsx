@@ -1,4 +1,3 @@
-
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
 import { Head, Link, router } from '@inertiajs/react';
@@ -68,15 +67,21 @@ const getTotal = (job: PrintJob) => {
     ) + Number(job.job_pricing_spec.binding_fee);
 };
 
+const getDisplayStatus = (status: string) => {
+    return status.trim().toLowerCase() === 'delivered'
+        ? 'Success'
+        : status;
+};
+
 const statusStyle = (status: string) => {
-    switch (status) {
-        case 'Delivered':
+    switch (status.trim().toLowerCase()) {
+        case 'delivered':
             return 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400';
 
-        case 'Ready':
+        case 'ready':
             return 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400';
 
-        case 'In Progress':
+        case 'in progress':
             return 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400';
 
         default:
@@ -85,11 +90,10 @@ const statusStyle = (status: string) => {
 };
 
 export default function Index({ jobs }: PrintJobsProps) {
-
     const deleteJob = (id: number, jobNumber: string) => {
         if (
             window.confirm(
-                `Are you sure you want to delete job ${jobNumber}?`
+                `Are you sure you want to delete job ${jobNumber}?`,
             )
         ) {
             router.delete(route('print-jobs.destroy', id));
@@ -114,7 +118,8 @@ export default function Index({ jobs }: PrintJobsProps) {
                         </div>
 
                         <p className="mt-1 text-sm text-muted-foreground">
-                            Manage printing orders, billing, and delivery status.
+                            Manage printing orders, billing, and transaction
+                            statuses.
                         </p>
                     </div>
 
@@ -151,7 +156,9 @@ export default function Index({ jobs }: PrintJobsProps) {
                                     <th className="px-5 py-3">Client</th>
                                     <th className="px-5 py-3">Paper Type</th>
                                     <th className="px-5 py-3">Quantity</th>
-                                    <th className="px-5 py-3">Status</th>
+                                    <th className="px-5 py-3">
+                                        Transaction Status
+                                    </th>
                                     <th className="px-5 py-3 text-right">
                                         Total Cost
                                     </th>
@@ -162,50 +169,52 @@ export default function Index({ jobs }: PrintJobsProps) {
                             </thead>
 
                             <tbody className="divide-y">
-
                                 {jobs.data.length > 0 ? (
-
                                     jobs.data.map((job) => {
-
                                         const status =
-                                            job.delivery?.delivery_status ?? 'Pending';
+                                            job.delivery?.delivery_status ??
+                                            'Pending';
 
                                         const isDelivered =
-                                            status.trim().toLowerCase() === 'delivered';
+                                            status.trim().toLowerCase() ===
+                                            'delivered';
 
                                         return (
                                             <tr
                                                 key={job.id}
                                                 className="hover:bg-muted/30"
                                             >
-
                                                 <td className="px-5 py-4 font-medium">
                                                     {job.job_number}
                                                 </td>
 
                                                 <td className="px-5 py-4">
                                                     <div>
-                                                        {job.client?.client_name ?? 'N/A'}
+                                                        {job.client?.client_name ??
+                                                            'N/A'}
                                                     </div>
 
                                                     <div className="text-xs text-muted-foreground">
-                                                        {job.client?.company_name ?? ''}
+                                                        {job.client?.company_name ??
+                                                            ''}
                                                     </div>
                                                 </td>
 
                                                 <td className="px-5 py-4">
-                                                    {job.print_paper_type?.name ?? 'N/A'}
+                                                    {job.print_paper_type?.name ??
+                                                        'N/A'}
                                                 </td>
 
                                                 <td className="px-5 py-4">
-                                                    {job.quantity_copies} × {job.page_count}
+                                                    {job.quantity_copies} ×{' '}
+                                                    {job.page_count}
                                                 </td>
 
                                                 <td className="px-5 py-4">
                                                     <span
                                                         className={`rounded-full px-3 py-1 text-xs font-medium ${statusStyle(status)}`}
                                                     >
-                                                        {status}
+                                                        {getDisplayStatus(status)}
                                                     </span>
                                                 </td>
 
@@ -216,12 +225,10 @@ export default function Index({ jobs }: PrintJobsProps) {
                                                 {/* ACTIONS */}
                                                 <td className="px-5 py-4">
                                                     <div className="flex items-center justify-center gap-2">
-
                                                         {isDelivered ? (
-
                                                             <div
                                                                 className="flex items-center gap-2 rounded-md border border-green-200 bg-green-50 px-3 py-2 text-green-700 dark:border-green-900 dark:bg-green-950/30 dark:text-green-400"
-                                                                title="Delivered jobs cannot be edited"
+                                                                title="Successful transactions cannot be edited"
                                                             >
                                                                 <Lock className="size-4" />
 
@@ -229,17 +236,17 @@ export default function Index({ jobs }: PrintJobsProps) {
                                                                     Locked
                                                                 </span>
                                                             </div>
-
                                                         ) : (
-
                                                             <Link
-                                                                href={route('print-jobs.edit', job.id)}
+                                                                href={route(
+                                                                    'print-jobs.edit',
+                                                                    job.id,
+                                                                )}
                                                                 className="rounded-md border p-2 hover:bg-muted"
                                                                 title="Edit job"
                                                             >
                                                                 <Pencil className="size-4" />
                                                             </Link>
-
                                                         )}
 
                                                         <button
@@ -247,7 +254,7 @@ export default function Index({ jobs }: PrintJobsProps) {
                                                             onClick={() =>
                                                                 deleteJob(
                                                                     job.id,
-                                                                    job.job_number
+                                                                    job.job_number,
                                                                 )
                                                             }
                                                             className="rounded-md border border-red-200 p-2 text-red-600 hover:bg-red-50 dark:border-red-900 dark:hover:bg-red-950"
@@ -255,40 +262,33 @@ export default function Index({ jobs }: PrintJobsProps) {
                                                         >
                                                             <Trash2 className="size-4" />
                                                         </button>
-
                                                     </div>
                                                 </td>
-
                                             </tr>
                                         );
                                     })
-
                                 ) : (
-
                                     <tr>
                                         <td
                                             colSpan={7}
                                             className="px-5 py-12 text-center text-muted-foreground"
                                         >
-                                            No printing jobs found. Create your first printing order.
+                                            No printing jobs found. Create your
+                                            first printing order.
                                         </td>
                                     </tr>
-
                                 )}
-
                             </tbody>
                         </table>
                     </div>
 
                     {/* Pagination */}
                     <div className="flex flex-col gap-3 border-t p-4 sm:flex-row sm:items-center sm:justify-between">
-
                         <p className="text-sm text-muted-foreground">
                             Page {jobs.current_page} of {jobs.last_page}
                         </p>
 
                         <div className="flex flex-wrap gap-1">
-
                             {jobs.links.map((link, index) => (
                                 <Link
                                     key={index}
@@ -309,7 +309,6 @@ export default function Index({ jobs }: PrintJobsProps) {
                                         .replace('&raquo;', '»')}
                                 </Link>
                             ))}
-
                         </div>
                     </div>
 
